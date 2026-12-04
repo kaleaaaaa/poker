@@ -40,8 +40,8 @@ input,select{font:inherit;color:var(--text)}
 .fc small{font-size:30px}
 @keyframes float{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(calc(var(--r) + 4deg))}}
 .homegrid{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:18px;max-width:980px;margin:0 auto;align-items:start}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.card h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
+.pcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.pcard h2{margin:0 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted)}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
 .field label{font-size:12px;color:var(--muted)}
 .field input,.field select{background:#0e1511;border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
@@ -53,7 +53,7 @@ input,select{font:inherit;color:var(--text)}
 .big:hover{filter:brightness(1.1)}
 .big:disabled{opacity:.4;pointer-events:none}
 .joinrow{display:flex;gap:8px;margin-top:8px}
-.joinrow input{flex:1;background:#0e1511;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-transform:uppercase;letter-spacing:3px;text-align:center;font-weight:700}
+.joinrow input{flex:1;min-width:0;background:#0e1511;border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-transform:uppercase;letter-spacing:3px;text-align:center;font-weight:700}
 .joinrow button{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:0 18px;font-weight:700}
 .joinrow button:hover{border-color:var(--gold)}
 .linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;margin-top:14px;font-size:13px}
@@ -202,7 +202,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items
   .plate{min-width:20cqw}
   .plate .name{max-width:26cqw}
   .box-c{padding:1.6cqw 3cqw}
-  .fc{width:40px;height:56px;font-size:20px}
+  .floaters{display:none}
+  .hero{padding-top:34px}
 }
 </style>
 </head>
@@ -231,7 +232,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items
   </div>
 
   <div class="homegrid">
-    <div class="card">
+    <div class="pcard">
       <h2>Play</h2>
       <div class="field">
         <label for="nameIn">Your name</label>
@@ -246,7 +247,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items
       <button class="linkbtn" id="btnHelp">How to play &amp; hand rankings</button>
     </div>
 
-    <div class="card">
+    <div class="pcard">
       <h2>Open tables</h2>
       <div id="roomList"></div>
     </div>
@@ -362,7 +363,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:14px;align-items
 <script>
 // If you host this HTML somewhere other than the Node server, put the server's URL here,
 // e.g. 'https://my-poker.onrender.com'. Leave '' when server.js serves this file itself.
-const = 'https://poker-jl5y.onrender.com';
+const SERVER_URL = 'https://poker-jl5y.onrender.com';
 
 (function(){
   const $ = id => document.getElementById(id);
