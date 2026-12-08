@@ -1,7 +1,7 @@
 {
   "name": "poker-multiplayer",
-  "version": "1.0.0",
-  "description": "Multiplayer Texas Hold'em (Node + Socket.IO)",
+  "version": "2.0.0",
+  "description": "Multiplayer Texas Hold'em with saved name profiles (Node + Socket.IO). Standalone: server.js + poker.html.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
